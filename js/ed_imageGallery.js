@@ -77,7 +77,9 @@ var styles = `
 
 .comfy-carousel-box .slides img {
     display: none;
-    max-height: 90vh;
+    /* leave room for the thumbnail strip so the top of the image never
+       overflows off-screen (the box is vertically centred in the viewport) */
+    max-height: calc(100vh - 110px);
     max-width: 90vw;
     margin: auto;
 }
@@ -260,7 +262,22 @@ var styles = `
 	padding: 0.5rem;
 }
 
+/* NOTE: thumbnail strip is a flex row so it stays horizontal even under
+   Tailwind preflight (frontend >= 1.61) which forces img { display: block }. */
+.comfy-carousel-box .dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    max-height: 84px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
 .comfy-carousel-box .dots img {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: auto;
     height: 32px;
     margin: 8px 0 0 8px;
     opacity: 0.6;
